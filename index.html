@@ -1,17 +1,172 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript Work</title>
 </head>
+
 <body>
-    <h2>What can JavaScript Do?</h2>
+    <h1>JavaScript Basics Output</h1>
+    <div id="output1"></div>
+    <div id="output2"></div>
+    <div id="output3"></div>
+    <div id="output4"></div>
+    <div id="output5"></div>
+    <div id="output6"></div>
+    <div id="output7"></div>
+    <div id="output8"></div>
+    <div id="output9"></div>
+    <div id="output10"></div>
+    <div id="output11"></div>
+    <div id="output12"></div>
+    <div id="output13"></div>
+    <div id="output14"></div>
+    <div id="output15"></div>
 
-    <p id="demo">JavaScript can change HTML content</p>
+    <script>
+        // 1. Print numbers from 1 to 10
+        let result1 = "";
+        for (let i = 1; i <= 10; i++) {
+            result1 += i + " ";
+        }
+        document.getElementById("output1").innerHTML =
+            "1. Numbers from 1 to 10: " + result1;
 
-    <button type="button"
-    onclick='document.getElementById("demo").innerHTML = "Hello JavaScript!"'>Click Me</button>
-    
+        // 2. Print the odd numbers less than 100
+        let result2 = "";
+        for (let i = 1; i < 100; i += 2) {
+            result2 += i + " ";
+        }
+        document.getElementById("output2").innerHTML =
+            "2. Odd numbers less than 100: " + result2;
+
+        // 3. Calculate the sum of numbers from 1 to 10
+        let sum3 = 0;
+        for (let i = 1; i <= 10; i++) {
+            sum3 += i;
+        }
+        document.getElementById("output3").innerHTML =
+            "3. Sum from 1 to 10: " + sum3;
+
+        // 4. Sum of odd numbers > 10 and <= 30
+        let sum4 = 0;
+        for (let i = 11; i <= 30; i += 2) {
+            sum4 += i;
+        }
+        document.getElementById("output4").innerHTML =
+            "4. Sum of odd numbers >10 and <=30: " + sum4;
+
+        // 5. Celsius to Fahrenheit
+        function cToF(celsius) {
+            return celsius * 1.8 + 32;
+        }
+        document.getElementById("output5").innerHTML =
+            "5. 30°C in Fahrenheit: " + cToF(30);
+
+        // 6. Fahrenheit to Celsius
+        function fToC(fahrenheit) {
+            return (fahrenheit - 32) / 1.8;
+        }
+        document.getElementById("output6").innerHTML =
+            "6. 86°F in Celsius: " + fToC(86).toFixed(2);
+
+        // 7. Sum of numbers in array
+        let numbers7 = [2, 3, -1, 5, 7, 9, 10, 15, 95];
+        let sum7 = 0;
+        for (let i = 0; i < numbers7.length; i++) {
+            sum7 += numbers7[i];
+        }
+        document.getElementById("output7").innerHTML =
+            "7. Sum of array numbers: " + sum7;
+
+        // 8. Average of array numbers
+        let numbers8 = [1, 3, 9, 15, 90];
+        let sum8 = 0;
+        for (let i = 0; i < numbers8.length; i++) {
+            sum8 += numbers8[i];
+        }
+        let avg8 = sum8 / numbers8.length;
+        document.getElementById("output8").innerHTML =
+            "8. Average of array: " + avg8;
+
+        // 9. Function to return positive numbers from array
+        function getPositiveNumbers(arr) {
+            let positives = [];
+            for (let i = 0; i < arr.length; i++) {
+                if (arr[i] > 0) {
+                    positives.push(arr[i]);
+                }
+            }
+            return positives;
+        }
+        document.getElementById("output9").innerHTML =
+            "9. Positive numbers: " + getPositiveNumbers([-5, 3, 0, 9, -2, 8]);
+
+        // 10. Function to check if a number is prime
+        function isPrime(n) {
+            if (n < 2) return false;
+            for (let i = 2; i <= Math.sqrt(n); i++) {
+                if (n % i === 0) return false;
+            }
+            return true;
+        }
+        document.getElementById("output10").innerHTML =
+            "10. Is 7 prime? " + isPrime(7);
+
+        // 11. Display current day and time
+        let days = [
+            "Sunday",
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+        ];
+        let now = new Date();
+        let dayName = days[now.getDay()];
+        let hours = now.getHours();
+        let minutes = now.getMinutes();
+        let seconds = now.getSeconds();
+        let ampm = hours >= 12 ? "PM" : "AM";
+        hours = hours % 12;
+        hours = hours ? hours : 12;
+        document.getElementById(
+            "output11"
+        ).innerHTML = `11. Today is: ${dayName}.<br>Current time is: ${hours} ${ampm} : ${minutes} : ${seconds}`;
+
+        // 12. Area of triangle with sides 5, 6, 7 using Heron’s Formula
+        let a = 5,
+            b = 6,
+            c = 7;
+        let s = (a + b + c) / 2;
+        let area = Math.sqrt(s * (s - a) * (s - b) * (s - c));
+        document.getElementById("output12").innerHTML = "12. Area of triangle: " + area.toFixed(2);
+
+        // 13. Multiply and divide two user-input numbers ( using () )
+        let num1 = 10; // You can replace with ()
+        let num2 = 5; // You can replace with ()
+        let multiply = num1 * num2;
+        let divide = num1 / num2;
+        document.getElementById(
+            "output13"
+        ).innerHTML = `13. Multiply: ${multiply}, Divide: ${divide}`;
+
+        // 14. Compute sum of two integers; if same, return triple the sum
+        function specialSum(x, y) {
+            if (x === y) return 3 * (x + y);
+            return x + y;
+        }
+        document.getElementById("output14").innerHTML = "14. Special sum (5, 5): " + specialSum(5, 5);
+
+        // 15. Check if a string starts with 'Java'
+        function startsWithJava(str) {
+            return str.startsWith("Java");
+        }
+        document.getElementById("output15").innerHTML = "15. Starts with 'Java'? " + startsWithJava("JavaScript");
+    </script>
 </body>
+
 </html>
